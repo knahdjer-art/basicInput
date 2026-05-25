@@ -13,8 +13,19 @@ public class DataBaseHelper {
             Statement stmt = conn.createStatement();
             stmt.execute(sql);
         } catch(Exception e) {
-            System.out.println("An Error Ocured");
+            System.out.println("Error creating table");
         }
     }
 
+    public void insertData(String text){
+        String sql = "INSERT INTO inputs (user_text) VALUES (?);";
+        try(Connection conn = DriverManager.getConnection(URL);java.sql.PreparedStatement pstmt = conn.prepareStatement(sql)){
+            pstmt.setString(1, text);
+                pstmt.executeUpdate();
+                System.out.println("Saved: " + text);
+        } catch(Exception e) {
+            System.out.println("Error inserting data");
+        }
+    }
 }
+
